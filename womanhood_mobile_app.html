@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WOMANHOOD — By Women For Women</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       1. STRICT RESET & CENTERED MOBILE SHELL
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-outer: #E5DCD7;
+      --bg-app: #FDF9F7;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F7ECE8;
+      --burgundy: #7A1F28;
+      --burgundy-dark: #541219;
+      --burgundy-light: #A2333E;
+      --burgundy-tint: #FCE8EA;
+      --rose: #DF9A9F;
+      --ochre: #C99649;
+      --ochre-tint: #FAF1E2;
+      --sage: #1F6E5C;
+      --sage-tint: #E2F3EE;
+      --ink: #241618;
+      --ink-muted: #6E585B;
+      --border: #EDE0DB;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-outer);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Strictly contained mobile app viewport */
+    #app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 100dvh;
+      max-height: 850px;
+      background-color: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 36px;
+      border: 8px solid #2A1618;
+      box-shadow: 0 24px 60px rgba(42, 22, 24, 0.24);
+    }
+
+    @media (max-width: 480px) {
+      #app-shell {
+        max-width: 100%;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    /* Custom clean scrollbar inside app */
+    .scroll-area::-webkit-scrollbar {
+      width: 4px;
+    }
+    .scroll-area::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .scroll-area::-webkit-scrollbar-thumb {
+      background: rgba(122, 31, 40, 0.2);
+      border-radius: 99px;
+    }
+
+    /* =========================================================================
+       2. INITIAL SPLASH / LAUNCH SCREEN (Contained inside #app-shell)
+       ========================================================================= */
+    #splash-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(165deg, #FDF6F3 0%, #F6E2DC 48%, #EBC8C0 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 36px 28px 32px 28px;
+      cursor: pointer;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    #splash-screen.is-hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .splash-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(122, 31, 40, 0.16);
+      color: var(--burgundy);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 99px;
+    }
+
+    .splash-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      animation: splashIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes splashIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .splash-logo-svg {
+      width: 260px;
+      max-width: 82%;
+      height: auto;
+      display: block;
+    }
+
+    .splash-footer {
+      width: 100%;
+      max-width: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .splash-progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(122, 31, 40, 0.15);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .splash-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--burgundy);
+      border-radius: 99px;
+      animation: fillProgress 3.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fillProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .btn-open-app {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 99px;
+      border: none;
+      background: var(--burgundy);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(122, 31, 40, 0.25);
+    }
+
+    /* =========================================================================
+       3. TOP APP HEADER
+       ========================================================================= */
+    .app-header {
+      flex-shrink: 0;
+      height: 62px;
+      padding: 0 14px;
+      background: var(--bg-app);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: transparent;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .brand-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #241618;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--burgundy);
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pill-stage {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 99px;
+      background: var(--burgundy-tint);
+      border: 1px solid rgba(122, 31, 40, 0.18);
+      color: var(--burgundy);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-privacy {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 9px;
+      border-radius: 99px;
+      background: var(--sage-tint);
+      border: 1px solid rgba(31, 110, 92, 0.22);
+      color: var(--sage);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       4. MAIN SCROLLABLE VIEWPORT & TAB VIEWS
+       ========================================================================= */
+    .app-main {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 14px 16px 24px 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeUp 0.22s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Reusable Card Style */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(36, 22, 24, 0.03);
+    }
+
+    .section-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 12px 0;
+      line-height: 1.15;
+    }
+
+    /* =========================================================================
+       5. TAB 1: MY CYCLE (HERO, CALENDAR GRID & SELECTED DAY SUMMARY)
+       ========================================================================= */
+    .hero-card {
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-light) 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(122, 31, 40, 0.22);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFF6E8;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    .hero-day-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 25px;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      line-height: 1.15;
+    }
+
+    .hero-desc {
+      font-size: 12px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0 0 14px 0;
+    }
+
+    .btn-hero-cta {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: none;
+      background: #FFFFFF;
+      color: var(--burgundy);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Calendar Header & Legend */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cal-month-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cal-nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .cal-weekday {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      background: var(--bg-app);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      position: relative;
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      cursor: default;
+    }
+
+    .cal-cell.is-period {
+      background: var(--burgundy-tint);
+      border-color: rgba(122, 31, 40, 0.35);
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    .cal-cell.is-fertile {
+      background: var(--sage-tint);
+      border-color: rgba(31, 110, 92, 0.3);
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    .cal-cell.is-selected {
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 2px rgba(122, 31, 40, 0.22);
+      transform: scale(1.03);
+    }
+
+    .cal-dot-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      height: 5px;
+      margin-top: 2px;
+    }
+
+    .dot-logged {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--burgundy);
+    }
+
+    .dot-today {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--ochre);
+    }
+
+    .cal-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Selected Day Summary Card */
+    .summary-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .summary-date {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 2px 0 0 0;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    .tag-flow {
+      background: var(--burgundy);
+      color: #FFFFFF;
+    }
+
+    .tag-symptom {
+      background: var(--burgundy-tint);
+      color: var(--burgundy);
+    }
+
+    .tag-mood {
+      background: var(--ochre-tint);
+      color: #7A5318;
+    }
+
+    .summary-note {
+      background: var(--bg-app);
+      border-left: 3px solid var(--burgundy);
+      border-radius: 0 10px 10px 0;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .empty-day-box {
+      background: var(--bg-app);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: none;
+      background: var(--burgundy);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* =========================================================================
+       6. TAB 2, 3, 4 STYLES (LEARN, COMMUNITY, ASK 24/7)
+       ========================================================================= */
+    .sponsor-card {
+      background: linear-gradient(135deg, #FCE8EA 0%, #F7ECE8 100%);
+      border: 1px solid rgba(122, 31, 40, 0.2);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge-green {
+      background: var(--sage-tint);
+      color: var(--sage);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
+
+    .article-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 4px 0 6px 0;
+    }
+
+    .article-body {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .article-expand {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink);
+      display: none;
+    }
+
+    .article-expand.open {
+      display: block;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      margin-top: 8px;
+      color: var(--burgundy);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Filter Chips */
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #FFFFFF;
+    }
+
+    .input-box, .textarea-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .input-box:focus, .textarea-box:focus {
+      border-color: var(--burgundy);
+      background: #FFFFFF;
+    }
+
+    /* =========================================================================
+       7. BOTTOM NAVIGATION BAR (4 Equal Tabs)
+       ========================================================================= */
+    .bottom-nav {
+      flex-shrink: 0;
+      height: 66px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px;
+      gap: 4px;
+      z-index: 10;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 14px;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: var(--burgundy-tint);
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       8. OVERLAY SHEETS (Strictly position: absolute inside #app-shell)
+       ========================================================================= */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: rgba(34, 14, 17, 0.52);
+      display: none;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-height: 88%;
+      background: var(--bg-app);
+      border-radius: 26px 26px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.22);
+      animation: slideSheetUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideSheetUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-header {
+      flex-shrink: 0;
+      padding: 16px 18px 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+    }
+
+    .sheet-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .btn-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-soft);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sheet-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px;
+    }
+
+    .sheet-footer {
+      flex-shrink: 0;
+      padding: 12px 18px 18px 18px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .flow-pill {
+      padding: 9px 4px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .flow-pill.selected {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #FFFFFF;
+    }
+
+    .multi-chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .select-chip {
+      padding: 7px 12px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .select-chip.selected-burgundy {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #FFFFFF;
+    }
+
+    .select-chip.selected-ochre {
+      background: var(--ochre);
+      border-color: var(--ochre);
+      color: #FFFFFF;
+    }
+
+    .stage-option-card {
+      width: 100%;
+      text-align: left;
+      padding: 14px;
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: block;
+      font-family: inherit;
+    }
+
+    .stage-option-card.active {
+      border-color: var(--burgundy);
+      background: var(--burgundy-tint);
+    }
+
+    /* In-App Toast */
+    #app-toast {
+      position: absolute;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      background: #241618;
+      color: #FDF9F7;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 99px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      display: none;
+      white-space: nowrap;
+    }
+
+    #app-toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Strictly Contained Mobile App Shell -->
+  <div id="app-shell">
+
+    <!-- ===================================================================
+         1. INITIAL SPLASH / LAUNCH SCREEN
+         =================================================================== -->
+    <div id="splash-screen" onclick="closeSplash()" role="button" tabindex="0" aria-label="Open WOMANHOOD App">
+      <div class="splash-badge">
+        <span>Zero-AI • 100% Encrypted • GDPR</span>
+      </div>
+
+      <div class="splash-center">
+        <!-- Custom WOMANHOOD Emperor Moth + Arched Wordmark Logo SVG -->
+        <svg class="splash-logo-svg" viewBox="0 0 320 230" aria-label="WOMANHOOD By Women For Women">
+          <defs>
+            <path id="splash-word-arch" d="M 26,180 Q 160,120 294,180" fill="none" />
+            <radialGradient id="moth-cream" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#F7ECC2" />
+              <stop offset="75%" stop-color="#EAD896" />
+              <stop offset="100%" stop-color="#D6BE76" />
+            </radialGradient>
+            <radialGradient id="moth-rose" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#B94B57" />
+              <stop offset="70%" stop-color="#D98B94" />
+              <stop offset="100%" stop-color="#E7B3B7" />
+            </radialGradient>
+          </defs>
+
+          <!-- Antennae -->
+          <path d="M153 46 Q142 25 131 20" fill="none" stroke="#7A1F28" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M167 46 Q178 25 189 20" fill="none" stroke="#7A1F28" stroke-width="2.2" stroke-linecap="round" />
+
+          <!-- Upper Left Wing -->
+          <path d="M155 68 C120 34, 48 34, 30 62 C22 76, 56 98, 134 90 Z" fill="url(#moth-cream)" stroke="#4C3B34" stroke-width="2" />
+          <path d="M32 62 C26 73, 46 88, 92 91 L96 84 C58 81, 38 70, 41 61 Z" fill="#4B433B" opacity="0.72" />
+          <path d="M155 68 C126 44, 82 47, 62 68 C82 81, 120 84, 150 81 Z" fill="url(#moth-rose)" opacity="0.92" />
+
+          <!-- Upper Right Wing -->
+          <path d="M165 68 C200 34, 272 34, 290 62 C298 76, 264 98, 186 90 Z" fill="url(#moth-cream)" stroke="#4C3B34" stroke-width="2" />
+          <path d="M288 62 C294 73, 274 88, 228 91 L224 84 C262 81, 282 70, 279 61 Z" fill="#4B433B" opacity="0.72" />
+          <path d="M165 68 C194 44, 238 47, 258 68 C238 81, 200 84, 170 81 Z" fill="url(#moth-rose)" opacity="0.92" />
+
+          <!-- Lower Left Wing -->
+          <path d="M152 84 C112 84, 84 110, 102 134 C118 152, 150 136, 157 102 Z" fill="url(#moth-cream)" stroke="#4C3B34" stroke-width="2" />
+          <path d="M152 87 C122 89, 104 106, 114 123 C128 132, 148 120, 155 98 Z" fill="url(#moth-rose)" opacity="0.88" />
+
+          <!-- Lower Right Wing -->
+          <path d="M168 84 C208 84, 236 110, 218 134 C202 152, 170 136, 163 102 Z" fill="url(#moth-cream)" stroke="#4C3B34" stroke-width="2" />
+          <path d="M168 87 C198 89, 216 106, 206 123 C192 132, 172 120, 165 98 Z" fill="url(#moth-rose)" opacity="0.88" />
+
+          <!-- Four Eyespots -->
+          <g transform="translate(86, 61)">
+            <circle r="12.5" fill="#F4E7B8" stroke="#3D2B2C" stroke-width="1.6" />
+            <circle r="9.5" fill="#7A1F28" />
+            <circle r="5.2" fill="#2A1618" />
+            <circle cx="-1.8" cy="-1.8" r="2.2" fill="#FFF9F5" />
+          </g>
+          <g transform="translate(234, 61)">
+            <circle r="12.5" fill="#F4E7B8" stroke="#3D2B2C" stroke-width="1.6" />
+            <circle r="9.5" fill="#7A1F28" />
+            <circle r="5.2" fill="#2A1618" />
+            <circle cx="-1.8" cy="-1.8" r="2.2" fill="#FFF9F5" />
+          </g>
+          <g transform="translate(124, 112)">
+            <circle r="10.5" fill="#F4E7B8" stroke="#3D2B2C" stroke-width="1.5" />
+            <circle r="7.8" fill="#7A1F28" />
+            <circle r="4.2" fill="#2A1618" />
+            <circle cx="-1.5" cy="-1.5" r="1.8" fill="#FFF9F5" />
+          </g>
+          <g transform="translate(196, 112)">
+            <circle r="10.5" fill="#F4E7B8" stroke="#3D2B2C" stroke-width="1.5" />
+            <circle r="7.8" fill="#7A1F28" />
+            <circle r="4.2" fill="#2A1618" />
+            <circle cx="-1.5" cy="-1.5" r="1.8" fill="#FFF9F5" />
+          </g>
+
+          <!-- Moth Thorax & Abdomen -->
+          <ellipse cx="160" cy="80" rx="8.5" ry="27" fill="#7A1F28" />
+          <ellipse cx="160" cy="64" rx="9.5" ry="12" fill="#922631" />
+          <circle cx="160" cy="49" r="6.5" fill="#7A1F28" />
+
+          <!-- Arched Crimson Wordmark -->
+          <text fill="#7A1F28" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="37" letter-spacing="2.4">
+            <textPath href="#splash-word-arch" startOffset="50%" text-anchor="middle">WOMANHOOD</textPath>
+          </text>
+
+          <!-- Subtitle -->
+          <text x="160" y="188" text-anchor="middle" fill="#241618" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="11.5" letter-spacing="3.2">BY WOMEN FOR</text>
+          <text x="160" y="203" text-anchor="middle" fill="#241618" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="11.5" letter-spacing="3.2">WOMEN</text>
+        </svg>
+      </div>
+
+      <div class="splash-footer">
+        <div class="splash-progress-track">
+          <div id="splash-progress" class="splash-progress-fill"></div>
+        </div>
+        <button type="button" class="btn-open-app" onclick="closeSplash()">Open WOMANHOOD</button>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         2. TOP APP HEADER
+         =================================================================== -->
+    <header class="app-header">
+      <button type="button" class="brand-btn" onclick="replaySplash()" title="Replay Launch Screen">
+        <div class="brand-icon-box">
+          <svg viewBox="0 0 120 76" width="100%" height="100%" aria-hidden="true">
+            <path d="M58 34 C42 14, 14 14, 6 28 C2 36, 18 46, 48 42 Z" fill="#EFE29E" />
+            <path d="M58 34 C45 20, 26 22, 18 32 C26 38, 42 39, 55 38 Z" fill="#D98A94" />
+            <path d="M62 34 C78 14, 106 14, 114 28 C118 36, 102 46, 72 42 Z" fill="#EFE29E" />
+            <path d="M62 34 C75 20, 94 22, 102 32 C94 38, 78 39, 65 38 Z" fill="#D98A94" />
+            <path d="M56 40 C38 40, 26 52, 34 64 C42 72, 56 64, 59 48 Z" fill="#EFE29E" />
+            <path d="M64 40 C82 40, 94 52, 86 64 C78 72, 64 64, 61 48 Z" fill="#EFE29E" />
+            <circle cx="28" cy="28" r="5" fill="#7A1F28" />
+            <circle cx="92" cy="28" r="5" fill="#7A1F28" />
+            <ellipse cx="60" cy="38" rx="4.2" ry="15" fill="#7A1F28" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">WOMANHOOD</div>
+          <div class="brand-sub">By Women For Women</div>
+        </div>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" class="pill-stage" onclick="openSheet('stage-sheet')">
+          <span id="header-stage-label">18–39 yrs</span>
+          <span>▾</span>
+        </button>
+        <button type="button" class="pill-privacy" onclick="openSheet('privacy-sheet')">
+          <span>●</span>
+          <span>Zero-AI</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         3. SCROLLABLE MAIN CONTENT AREA
+         =================================================================== -->
+    <main class="app-main scroll-area">
+
+      <!-- TAB 1: MY CYCLE (Default Active) -->
+      <section id="tab-cycle" class="tab-panel active"></section>
+
+      <!-- TAB 2: LEARN -->
+      <section id="tab-learn" class="tab-panel"></section>
+
+      <!-- TAB 3: COMMUNITY -->
+      <section id="tab-community" class="tab-panel"></section>
+
+      <!-- TAB 4: ASK 24/7 -->
+      <section id="tab-ask" class="tab-panel"></section>
+
+    </main>
+
+    <!-- ===================================================================
+         4. BOTTOM NAVIGATION BAR
+         =================================================================== -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" data-tab="cycle" onclick="switchTab('cycle')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>My Cycle</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="learn" onclick="switchTab('learn')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+        </svg>
+        <span>Learn</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="community" onclick="switchTab('community')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span>Community</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="ask" onclick="switchTab('ask')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"></path>
+          <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"></path>
+          <circle cx="20" cy="10" r="2"></circle>
+        </svg>
+        <span>Ask 24/7</span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================
+         5. OVERLAY 1: SYMPTOM REGISTRATION SHEET (Strictly inside #app-shell)
+         =================================================================== -->
+    <div id="symptom-sheet" class="sheet-backdrop" onclick="handleBackdropClick(event, 'symptom-sheet')">
+      <div class="sheet-panel">
+        <div class="sheet-header">
+          <div>
+            <div class="section-eyebrow" style="margin:0;">Encrypted Log • Zero AI</div>
+            <h3 id="symptom-sheet-title" class="sheet-title">Log for Dec 14, 2026</h3>
+          </div>
+          <button type="button" class="btn-close" onclick="closeSheet('symptom-sheet')">✕</button>
+        </div>
+
+        <div class="sheet-body scroll-area">
+          <!-- 1. Menstrual Flow -->
+          <div class="field-group">
+            <label class="field-label">1. Menstrual Flow</label>
+            <div class="flow-grid" id="flow-grid"></div>
+          </div>
+
+          <!-- 2. Physical Symptoms -->
+          <div class="field-group">
+            <label class="field-label">2. Physical Symptoms</label>
+            <div class="multi-chip-wrap" id="physical-chips"></div>
+          </div>
+
+          <!-- 3. Mood & Energy -->
+          <div class="field-group">
+            <label class="field-label">3. Mood &amp; Energy</label>
+            <div class="multi-chip-wrap" id="mood-chips"></div>
+          </div>
+
+          <!-- 4. Private Encrypted Note -->
+          <div class="field-group" style="margin-bottom:4px;">
+            <label class="field-label" for="private-note-input">4. Private Encrypted Note</label>
+            <textarea id="private-note-input" class="textarea-box" rows="2" placeholder="Stored locally &amp; encrypted • Never used for AI..."></textarea>
+          </div>
+        </div>
+
+        <div class="sheet-footer">
+          <button type="button" class="chip-btn" style="padding:12px 14px;" onclick="clearSelectedDayLog()">Clear</button>
+          <button type="button" class="btn-primary-full" onclick="saveSymptomLog()">Save Symptoms to Calendar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         6. OVERLAY 2: LIFE-STAGE SWITCHER SHEET
+         =================================================================== -->
+    <div id="stage-sheet" class="sheet-backdrop" onclick="handleBackdropClick(event, 'stage-sheet')">
+      <div class="sheet-panel">
+        <div class="sheet-header">
+          <div>
+            <div class="section-eyebrow" style="margin:0;">Lifelong Companion</div>
+            <h3 class="sheet-title">Choose Your Life Stage</h3>
+          </div>
+          <button type="button" class="btn-close" onclick="closeSheet('stage-sheet')">✕</button>
+        </div>
+        <div class="sheet-body scroll-area">
+          <p style="font-size:12px; color:var(--ink-muted); margin-top:0; line-height:1.5;">
+            WOMANHOOD adapts cycle insights, symptom options, and doctor-reviewed articles to your stage of life.
+          </p>
+
+          <button type="button" class="stage-option-card" data-stage="firstPeriod" onclick="setLifeStage('firstPeriod')">
+            <div style="font-weight:700; font-size:14px; color:var(--ink);">First Period (Ages 10–17)</div>
+            <div style="font-size:11.5px; color:var(--ink-muted); margin-top:3px;">Reassuring first-cycle guides, irregular period comfort &amp; school tips</div>
+          </button>
+
+          <button type="button" class="stage-option-card" data-stage="youngWoman" onclick="setLifeStage('youngWoman')">
+            <div style="font-weight:700; font-size:14px; color:var(--ink);">Young Woman (Ages 18–39)</div>
+            <div style="font-size:11.5px; color:var(--ink-muted); margin-top:3px;">Cycle phases, symptom history, reproductive wellness &amp; self-care</div>
+          </button>
+
+          <button type="button" class="stage-option-card" data-stage="menopause" onclick="setLifeStage('menopause')">
+            <div style="font-weight:700; font-size:14px; color:var(--ink);">Perimenopause &amp; Menopause (40+)</div>
+            <div style="font-size:11.5px; color:var(--ink-muted); margin-top:3px;">Hot flash &amp; night sweat logs, hormonal shifts &amp; specialist Q&amp;A</div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         7. OVERLAY 3: ZERO-AI & GDPR PRIVACY VAULT SHEET
+         =================================================================== -->
+    <div id="privacy-sheet" class="sheet-backdrop" onclick="handleBackdropClick(event, 'privacy-sheet')">
+      <div class="sheet-panel">
+        <div class="sheet-header">
+          <div>
+            <div class="section-eyebrow" style="margin:0; color:var(--sage);">GDPR Compliant • User-Owned</div>
+            <h3 class="sheet-title">Privacy &amp; Zero-AI Vault</h3>
+          </div>
+          <button type="button" class="btn-close" onclick="closeSheet('privacy-sheet')">✕</button>
+        </div>
+        <div class="sheet-body scroll-area">
+          <div class="card" style="margin-bottom:10px;">
+            <div class="badge-row">
+              <strong style="font-size:13px;">Zero Invasive AI Policy</strong>
+              <span class="badge-green">ENFORCED</span>
+            </div>
+            <p style="font-size:12px; color:var(--ink-muted); margin:0; line-height:1.45;">
+              Your cycle and symptoms are never fed into AI models, behavioral profiling, or ad networks.
+            </p>
+          </div>
+
+          <div class="card" style="margin-bottom:10px;">
+            <div class="badge-row">
+              <strong style="font-size:13px;">End-to-End Local Encryption</strong>
+              <span class="badge-green">ACTIVE</span>
+            </div>
+            <p style="font-size:12px; color:var(--ink-muted); margin:0; line-height:1.45;">
+              Only you decide what to share. Partner brands (Evax, Dove) have zero access to personal user data.
+            </p>
+          </div>
+
+          <button type="button" class="btn-primary-full" onclick="closeSheet('privacy-sheet')">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- In-App Toast -->
+    <div id="app-toast">Encrypted &amp; Saved ✓</div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA & STATE
+    // =========================================================================
+    const FLOW_LEVELS = ['None', 'Spotting', 'Light', 'Medium', 'Heavy'];
+    const SYMPTOM_OPTIONS = [
+      'Cramps', 'Headache', 'Bloating', 'Fatigue',
+      'Breast Tenderness', 'Backache', 'Acne',
+      'Hot Flashes', 'Night Sweats'
+    ];
+    const MOOD_OPTIONS = [
+      'Calm', 'Happy', 'Sensitive', 'Anxious',
+      'Irritable', 'Low Energy', 'Focused'
+    ];
+
+    const STAGE_DATA = {
+      firstPeriod: {
+        short: '10–17 yrs',
+        title: 'First Period (10–17)',
+        heroPill: 'First Period Sanctuary',
+        heroTitle: 'Cycle Day 14 • Learning Your Rhythm',
+        heroDesc: 'Irregular cycles are completely normal in your first 2 years. Log how you feel with zero pressure.',
+        sponsorBrand: 'Evax Educational Hub',
+        sponsorTitle: 'First Period Starter Guide',
+        sponsorDesc: 'Friendly, nurse-reviewed tips for school, sports, and your first periods. Zero brand access to your data.',
+        articles: [
+          {
+            title: 'Why Are My First Periods Irregular?',
+            author: 'Dr. Inês Costa • Pediatric Gynecologist',
+            summary: 'Your body is building a brand-new hormonal rhythm. Learn why cycle lengths vary early on.',
+            fullText: 'During the first 12 to 24 months after menarche, it is completely normal for cycles to range between 21 and 45 days. Tracking your symptoms helps you notice your own personal patterns.'
+          },
+          {
+            title: 'School Backpack Comfort Checklist',
+            author: 'Nurse Beatriz Santos • Youth Health',
+            summary: 'Simple essentials to keep in your bag so you always feel prepared and confident.',
+            fullText: 'Pack two pads or period underwear in a small zip pouch, a spare pair of underwear, and a small water bottle. Never feel embarrassed to ask the school nurse for help.'
+          }
+        ]
+      },
+      youngWoman: {
+        short: '18–39 yrs',
+        title: 'Young Woman (18–39)',
+        heroPill: 'Ovulation Window',
+        heroTitle: 'Day 14 • Ovulation Window',
+        heroDesc: 'Next predicted period in 14 days (Jan 1). Tap any calendar date to log symptoms or review your history.',
+        sponsorBrand: 'Dove Wellness Hub',
+        sponsorTitle: 'Cycle-Synced Skin & Body Care',
+        sponsorDesc: 'Dermatologist-reviewed skin and comfort advice across all four cycle phases. Zero user data shared.',
+        articles: [
+          {
+            title: 'Understanding Your 4 Hormonal Phases',
+            author: 'Dr. Sofia Almeida • Gynecologist',
+            summary: 'How estrogen and progesterone shape your energy, mood, and digestion across the month.',
+            fullText: 'From the menstrual phase to the follicular rise, ovulation peak, and luteal wind-down, recognizing your hormonal shifts helps you plan rest, workouts, and nutrition.'
+          },
+          {
+            title: 'Severe Cramps: When to Speak With a Specialist',
+            author: 'Dr. Pedro Henriques • OB/GYN',
+            summary: 'Period pain should not disrupt your studies or work. Key signs to discuss with a doctor.',
+            fullText: 'If cramps do not improve with rest or standard relief, or cause nausea and missed classes, bring your WOMANHOOD symptom log to a gynecologist for evaluation.'
+          }
+        ]
+      },
+      menopause: {
+        short: '40+ yrs',
+        title: 'Perimenopause & Menopause (40+)',
+        heroPill: 'Hormonal Transition',
+        heroTitle: 'Cycle Day 14 • Transition Log',
+        heroDesc: 'Track cycle spacing, hot flashes, and sleep quality to share clear reports with your healthcare specialist.',
+        sponsorBrand: 'Partner Hospital Clinical Hub',
+        sponsorTitle: 'Perimenopause Symptom & Wellness Guide',
+        sponsorDesc: 'Evidence-based clinical guidance curated by hospital endocrinologists and gynecologists.',
+        articles: [
+          {
+            title: 'Managing Hot Flashes & Night Sweats',
+            author: 'Dr. Marta Vasconcelos • Endocrinologist',
+            summary: 'Practical cooling habits, breathable sleep layers, and medical options explained clearly.',
+            fullText: 'Recording the frequency and triggers of hot flashes (such as caffeine, stress, or warm rooms) empowers you and your doctor to tailor effective relief.'
+          },
+          {
+            title: 'Bone, Heart & Sleep Health After 45',
+            author: 'Dr. Sofia Almeida • Gynecologist',
+            summary: 'Key preventive screenings, strength habits, and nutritional support during menopause.',
+            fullText: 'Declining estrogen affects bone density and sleep architecture. Regular weight-bearing movement, vitamin D, and calcium support long-term vitality.'
+          }
+        ]
+      }
+    };
+
+    const state = {
+      activeTab: 'cycle',
+      lifeStage: 'youngWoman',
+      tier: 'free',
+      viewYear: 2026,
+      viewMonth: 11, // December 2026 (0-indexed)
+      selectedDate: '2026-12-14',
+      // Pre-populated December 2026 logs (Period Dec 1-5, Fertile Dec 12-16, logged symptoms on Dec 2, 10, 14)
+      logs: {
+        '2026-12-01': { flow: 'Medium', symptoms: ['Cramps'], mood: ['Calm'], note: 'Cycle started on time.' },
+        '2026-12-02': { flow: 'Heavy', symptoms: ['Cramps', 'Fatigue', 'Backache'], mood: ['Sensitive', 'Low Energy'], note: 'Used heating pad & drank herbal tea.' },
+        '2026-12-03': { flow: 'Medium', symptoms: ['Bloating'], mood: ['Calm'], note: '' },
+        '2026-12-04': { flow: 'Light', symptoms: [], mood: ['Happy'], note: '' },
+        '2026-12-05': { flow: 'Spotting', symptoms: [], mood: ['Focused'], note: 'Last day of flow.' },
+        '2026-12-10': { flow: 'None', symptoms: ['Headache'], mood: ['Focused'], note: 'Long study session at university.' },
+        '2026-12-14': { flow: 'None', symptoms: ['Bloating'], mood: ['Happy', 'Focused'], note: 'Presenting WOMANHOOD tomorrow!' }
+      },
+      draft: {
+        flow: 'None',
+        symptoms: [],
+        mood: [],
+        note: ''
+      },
+      communityFilter: 'All',
+      posts: [
+        {
+          id: 1,
+          alias: 'Moonflower_22',
+          stage: 'Young Woman',
+          time: '15m ago',
+          text: 'Finally an app built by women where my health logs are encrypted and never used to train AI or sell ads.',
+          likes: 48,
+          liked: false
+        },
+        {
+          id: 2,
+          alias: 'Clover_15',
+          stage: 'First Period',
+          time: '1h ago',
+          text: 'Read Dr. Inês’s article on irregular first periods today and felt so much calmer. Thank you WOMANHOOD!',
+          likes: 63,
+          liked: true
+        },
+        {
+          id: 3,
+          alias: 'SereneHorizon_48',
+          stage: 'Perimenopause',
+          time: '3h ago',
+          text: 'Tracking night sweats alongside my cycle length helped me have a much clearer conversation with my doctor.',
+          likes: 39,
+          liked: false
+        }
+      ],
+      qas: [
+        {
+          id: 1,
+          question: 'Can exam stress temporarily delay my period by a few days?',
+          stage: 'Anonymous • 18–39 yrs',
+          doctor: 'Dr. Sofia Almeida • Gynecologist (Partner Clinic)',
+          answer: 'Yes. Higher cortisol levels during exams can delay ovulation by several days. Keep logging your symptoms here; if delays exceed 9 days across 3 cycles, book a check-up.'
+        }
+      ]
+    };
+
+    // =========================================================================
+    // SPLASH & SHEET HELPERS
+    // =========================================================================
+    function closeSplash() {
+      const splash = document.getElementById('splash-screen');
+      if (!splash || splash.classList.contains('is-hidden')) return;
+      clearTimeout(window._splashTimeout);
+      splash.classList.add('is-hidden');
+    }
+
+    function replaySplash() {
+      const splash = document.getElementById('splash-screen');
+      const bar = document.getElementById('splash-progress');
+      clearTimeout(window._splashTimeout);
+      splash.classList.remove('is-hidden');
+      if (bar) {
+        bar.style.animation = 'none';
+        void bar.offsetWidth;
+        bar.style.animation = '';
+      }
+      window._splashTimeout = setTimeout(closeSplash, 3500);
+    }
+
+    function openSheet(id) {
+      if (id === 'stage-sheet') {
+        document.querySelectorAll('.stage-option-card').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.stage === state.lifeStage);
+        });
+      }
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeSheet(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function handleBackdropClick(e, id) {
+      if (e.target.id === id) closeSheet(id);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('app-toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // DATE & CALENDAR HELPERS
+    // =========================================================================
+    function toDateKey(year, month, day) {
+      return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    }
+
+    function formatDisplayDate(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
+
+    function formatShortDate(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
+
+    function getDayStatus(year, month, day) {
+      const key = toDateKey(year, month, day);
+      const log = state.logs[key];
+      if (log && log.flow && log.flow !== 'None') return 'period';
+      // December 2026 fertile window (Dec 12 - Dec 16)
+      if (year === 2026 && month === 11 && day >= 12 && day <= 16) return 'fertile';
+      // January 2027 predicted period (Jan 1 - Jan 5)
+      if (year === 2027 && month === 0 && day >= 1 && day <= 5) return 'period';
+      return 'normal';
+    }
+
+    function changeMonth(delta) {
+      state.viewMonth += delta;
+      if (state.viewMonth > 11) {
+        state.viewMonth = 0;
+        state.viewYear += 1;
+      } else if (state.viewMonth < 0) {
+        state.viewMonth = 11;
+        state.viewYear -= 1;
+      }
+      renderActiveTab();
+    }
+
+    function selectDate(dateKey) {
+      state.selectedDate = dateKey;
+      renderActiveTab();
+    }
+
+    // =========================================================================
+    // SYMPTOM REGISTRATION DRAWER LOGIC
+    // =========================================================================
+    function openSymptomDrawer() {
+      const existing = state.logs[state.selectedDate] || {
+        flow: 'None',
+        symptoms: [],
+        mood: [],
+        note: ''
+      };
+      state.draft = {
+        flow: existing.flow || 'None',
+        symptoms: [...(existing.symptoms || [])],
+        mood: [...(existing.mood || [])],
+        note: existing.note || ''
+      };
+
+      document.getElementById('symptom-sheet-title').textContent = `Log for ${formatShortDate(state.selectedDate)}`;
+      document.getElementById('private-note-input').value = state.draft.note;
+      renderDrawerControls();
+      openSheet('symptom-sheet');
+    }
+
+    function renderDrawerControls() {
+      // Flow pills
+      document.getElementById('flow-grid').innerHTML = FLOW_LEVELS.map(level => `
+        <button type="button" class="flow-pill ${state.draft.flow === level ? 'selected' : ''}" onclick="setDraftFlow('${level}')">
+          ${level}
+        </button>
+      `).join('');
+
+      // Physical symptoms
+      document.getElementById('physical-chips').innerHTML = SYMPTOM_OPTIONS.map(sym => {
+        const active = state.draft.symptoms.includes(sym);
+        return `
+          <button type="button" class="select-chip ${active ? 'selected-burgundy' : ''}" onclick="toggleDraftChip('symptoms', '${sym}')">
+            ${active ? '✓ ' : '+ '}${sym}
+          </button>
+        `;
+      }).join('');
+
+      // Mood options
+      document.getElementById('mood-chips').innerHTML = MOOD_OPTIONS.map(m => {
+        const active = state.draft.mood.includes(m);
+        return `
+          <button type="button" class="select-chip ${active ? 'selected-ochre' : ''}" onclick="toggleDraftChip('mood', '${m}')">
+            ${active ? '✓ ' : '+ '}${m}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setDraftFlow(level) {
+      state.draft.flow = level;
+      renderDrawerControls();
+    }
+
+    function toggleDraftChip(field, item) {
+      const list = state.draft[field];
+      const idx = list.indexOf(item);
+      if (idx > -1) list.splice(idx, 1);
+      else list.push(item);
+      renderDrawerControls();
+    }
+
+    function saveSymptomLog() {
+      const note = document.getElementById('private-note-input').value.trim();
+      const hasContent =
+        state.draft.flow !== 'None' ||
+        state.draft.symptoms.length > 0 ||
+        state.draft.mood.length > 0 ||
+        note.length > 0;
+
+      if (hasContent) {
+        state.logs[state.selectedDate] = {
+          flow: state.draft.flow,
+          symptoms: [...state.draft.symptoms],
+          mood: [...state.draft.mood],
+          note
+        };
+      } else {
+        delete state.logs[state.selectedDate];
+      }
+
+      closeSheet('symptom-sheet');
+      renderActiveTab();
+      showToast('Encrypted & Saved ✓');
+    }
+
+    function clearSelectedDayLog() {
+      delete state.logs[state.selectedDate];
+      closeSheet('symptom-sheet');
+      renderActiveTab();
+      showToast('Day log cleared');
+    }
+
+    // =========================================================================
+    // TAB & STAGE SWITCHING
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `tab-${tabName}`);
+      });
+      renderActiveTab();
+    }
+
+    function setLifeStage(stageKey) {
+      state.lifeStage = stageKey;
+      document.getElementById('header-stage-label').textContent = STAGE_DATA[stageKey].short;
+      closeSheet('stage-sheet');
+      renderActiveTab();
+      showToast(`Adapted to ${STAGE_DATA[stageKey].title}`);
+    }
+
+    function toggleTier() {
+      state.tier = state.tier === 'free' ? 'premium' : 'free';
+      renderActiveTab();
+      showToast(state.tier === 'premium' ? 'Premium (€1.99–€3.99/mo) Active' : 'Free Forever Core Active');
+    }
+
+    function toggleArticle(index) {
+      const el = document.getElementById(`art-expand-${index}`);
+      if (el) el.classList.toggle('open');
+    }
+
+    function setCommunityFilter(filter) {
+      state.communityFilter = filter;
+      renderActiveTab();
+    }
+
+    function toggleLike(id) {
+      const post = state.posts.find(p => p.id === id);
+      if (post) {
+        post.liked = !post.liked;
+        post.likes += post.liked ? 1 : -1;
+        renderActiveTab();
+      }
+    }
+
+    function submitCommunityPost(e) {
+      e.preventDefault();
+      const input = document.getElementById('community-post-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const stageLabels = {
+        firstPeriod: 'First Period',
+        youngWoman: 'Young Woman',
+        menopause: 'Perimenopause'
+      };
+      state.posts.unshift({
+        id: Date.now(),
+        alias: `AnonSister_${Math.floor(11 + Math.random() * 88)}`,
+        stage: stageLabels[state.lifeStage],
+        time: 'Just now',
+        text,
+        likes: 1,
+        liked: true
+      });
+      renderActiveTab();
+      showToast('Posted anonymously (Moderated)');
+    }
+
+    function submitQuestion(e) {
+      e.preventDefault();
+      const input = document.getElementById('ask-question-input');
+      const q = input.value.trim();
+      if (!q) return;
+      state.qas.unshift({
+        id: Date.now(),
+        question: q,
+        stage: `Anonymous • ${STAGE_DATA[state.lifeStage].short}`,
+        doctor: 'On-Call Gynecologist • Partner Hospital Network',
+        answer: 'Received securely! A verified human specialist will respond shortly (Zero AI is ever used).'
+      });
+      renderActiveTab();
+      showToast('Sent anonymously to verified doctor ✓');
+    }
+
+    // =========================================================================
+    // VIEW RENDERERS
+    // =========================================================================
+    function renderCycleView() {
+      const stage = STAGE_DATA[state.lifeStage];
+      const monthLabel = new Date(state.viewYear, state.viewMonth, 1).toLocaleDateString('en-US', {
+        month: 'long',
+        year: 'numeric'
+      });
+
+      // Monday-first weekday layout
+      const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const rawFirstDay = new Date(state.viewYear, state.viewMonth, 1).getDay(); // 0=Sun..6=Sat
+      const startOffset = (rawFirstDay + 6) % 7; // Convert so Mon=0..Sun=6
+      const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+
+      let cellsHtml = '';
+      for (let i = 0; i < startOffset; i++) {
+        cellsHtml += `<div class="cal-cell empty"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = toDateKey(state.viewYear, state.viewMonth, d);
+        const status = getDayStatus(state.viewYear, state.viewMonth, d);
+        const log = state.logs[key];
+        const hasLog = Boolean(log);
+        const isSelected = key === state.selectedDate;
+        const isToday = key === '2026-12-14';
+
+        const classes = ['cal-cell'];
+        if (status === 'period') classes.push('is-period');
+        if (status === 'fertile') classes.push('is-fertile');
+        if (isSelected) classes.push('is-selected');
+
+        cellsHtml += `
+          <button type="button" class="${classes.join(' ')}" onclick="selectDate('${key}')">
+            <span>${d}</span>
+            <div class="cal-dot-row">
+              ${isToday ? '<span class="dot-today"></span>' : ''}
+              ${hasLog ? '<span class="dot-logged"></span>' : ''}
+            </div>
+          </button>
+        `;
+      }
+
+      const activeLog = state.logs[state.selectedDate];
+      const hasFlow = activeLog && activeLog.flow && activeLog.flow !== 'None';
+      const hasSymptoms = activeLog && activeLog.symptoms && activeLog.symptoms.length > 0;
+      const hasMood = activeLog && activeLog.mood && activeLog.mood.length > 0;
+
+      document.getElementById('tab-cycle').innerHTML = `
+        <!-- Hero Status Card -->
+        <div class="hero-card">
+          <div class="hero-top">
+            <span class="hero-pill">${stage.heroPill}</span>
+            <span style="font-size:10.5px; font-weight:700; opacity:0.9;">Zero-AI • Encrypted</span>
+          </div>
+          <h2 class="hero-day-title">${stage.heroTitle}</h2>
+          <p class="hero-desc">${stage.heroDesc}</p>
+          <button type="button" class="btn-hero-cta" onclick="openSymptomDrawer()">
+            <span>+ Log Symptoms for ${formatShortDate(state.selectedDate)}</span>
+          </button>
+        </div>
+
+        <!-- Monthly Calendar Card -->
+        <div class="card">
+          <div class="cal-header">
+            <h3 class="cal-month-title">${monthLabel}</h3>
+            <div class="cal-nav">
+              <button type="button" class="cal-nav-btn" onclick="changeMonth(-1)" aria-label="Previous month">‹</button>
+              <button type="button" class="cal-nav-btn" onclick="changeMonth(1)" aria-label="Next month">›</button>
+            </div>
+          </div>
+
+          <div class="cal-weekdays">
+            ${weekdays.map(w => `<div class="cal-weekday">${w}</div>`).join('')}
+          </div>
+
+          <div class="cal-grid">
+            ${cellsHtml}
+          </div>
+
+          <div class="cal-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--burgundy-tint); border:1px solid var(--burgundy);"></span>Period</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--sage-tint); border:1px solid var(--sage);"></span>Fertile</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--burgundy);"></span>Logged</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--ochre);"></span>Today</span>
+          </div>
+        </div>
+
+        <!-- Selected Date Summary & Quick Register Card -->
+        <div class="card" style="margin-bottom:4px;">
+          <div class="summary-header">
+            <div>
+              <div class="section-eyebrow" style="margin:0;">Selected Date</div>
+              <h4 class="summary-date">${formatDisplayDate(state.selectedDate)}</h4>
+            </div>
+          </div>
+
+          ${activeLog ? `
+            <div class="tag-list">
+              ${hasFlow ? `<span class="tag tag-flow">Flow: ${activeLog.flow}</span>` : ''}
+              ${hasSymptoms ? activeLog.symptoms.map(s => `<span class="tag tag-symptom">${s}</span>`).join('') : ''}
+              ${hasMood ? activeLog.mood.map(m => `<span class="tag tag-mood">${m}</span>`).join('') : ''}
+            </div>
+            ${activeLog.note ? `<div class="summary-note">"${activeLog.note}"</div>` : ''}
+          ` : `
+            <div class="empty-day-box">
+              No symptoms recorded for this date yet.
+            </div>
+          `}
+
+          <button type="button" class="btn-primary-full" onclick="openSymptomDrawer()">
+            + Register / Edit Symptoms for This Day
+          </button>
+        </div>
+      `;
+    }
+
+    function renderLearnView() {
+      const stage = STAGE_DATA[state.lifeStage];
+      document.getElementById('tab-learn').innerHTML = `
+        <div class="section-eyebrow">Adapted to ${stage.title}</div>
+        <h2 class="section-title">Doctor-Reviewed Guides</h2>
+
+        <div class="sponsor-card">
+          <div class="badge-row">
+            <span class="section-eyebrow" style="margin:0;">${stage.sponsorBrand}</span>
+            <span class="badge-green">Zero User Data Access</span>
+          </div>
+          <h3 class="article-title">${stage.sponsorTitle}</h3>
+          <p class="article-body">${stage.sponsorDesc}</p>
+        </div>
+
+        ${stage.articles.map((art, idx) => `
+          <article class="card">
+            <div class="badge-row">
+              <span class="badge-green">✓ ${art.author}</span>
+            </div>
+            <h3 class="article-title">${art.title}</h3>
+            <p class="article-body">${art.summary}</p>
+            <div id="art-expand-${idx}" class="article-expand">${art.fullText}</div>
+            <button type="button" class="link-btn" onclick="toggleArticle(${idx})">Read Full Medical Summary ▾</button>
+          </article>
+        `).join('')}
+      `;
+    }
+
+    function renderCommunityView() {
+      const filters = ['All', 'First Period', 'Young Woman', 'Perimenopause'];
+      const visiblePosts = state.communityFilter === 'All'
+        ? state.posts
+        : state.posts.filter(p => p.stage === state.communityFilter);
+
+      document.getElementById('tab-community').innerHTML = `
+        <div class="section-eyebrow">100% Anonymous • Human Moderated</div>
+        <h2 class="section-title">Peer Support Community</h2>
+
+        <div class="chip-row">
+          ${filters.map(f => `
+            <button type="button" class="chip-btn ${state.communityFilter === f ? 'active' : ''}" onclick="setCommunityFilter('${f}')">
+              ${f}
+            </button>
+          `).join('')}
+        </div>
+
+        <form class="card" onsubmit="submitCommunityPost(event)" style="padding:12px;">
+          <div style="display:flex; gap:8px;">
+            <input id="community-post-input" class="input-box" type="text" placeholder="Share anonymously with other women..." />
+            <button type="submit" class="chip-btn active" style="padding:0 14px;">Post</button>
+          </div>
+        </form>
+
+        ${visiblePosts.map(p => `
+          <div class="card">
+            <div class="badge-row">
+              <strong style="font-size:12.5px;">${p.alias}</strong>
+              <span class="tag tag-symptom" style="font-size:10px; padding:2px 8px;">${p.stage}</span>
+            </div>
+            <p class="article-body" style="color:var(--ink); margin:6px 0 10px 0;">${p.text}</p>
+            <div class="badge-row" style="margin:0;">
+              <button type="button" class="link-btn" style="margin:0;" onclick="toggleLike(${p.id})">
+                ${p.liked ? '♥' : '♡'} ${p.likes} Supportive
+              </button>
+              <span style="font-size:10.5px; color:var(--ink-muted);">${p.time}</span>
+            </div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function renderAskView() {
+      document.getElementById('tab-ask').innerHTML = `
+        <div class="section-eyebrow">Verified Specialists • Zero AI</div>
+        <h2 class="section-title">Ask a Professional 24/7</h2>
+
+        <form class="card" onsubmit="submitQuestion(event)">
+          <label class="field-label" for="ask-question-input">Ask a Gynecologist, Nurse, or Psychologist</label>
+          <textarea id="ask-question-input" class="textarea-box" rows="2" placeholder="Ask any health question anonymously without shame..."></textarea>
+          <div class="badge-row" style="margin-top:10px; margin-bottom:0;">
+            <span style="font-size:10.5px; color:var(--ink-muted);">Identity encrypted • #1 requested feature (72%)</span>
+            <button type="submit" class="chip-btn active" style="padding:8px 14px;">Send</button>
+          </div>
+        </form>
+
+        <div class="card" style="background:var(--ochre-tint); border-color:rgba(201,150,73,0.35);">
+          <div class="badge-row">
+            <div>
+              <strong style="font-size:13px;">Hospital &amp; Clinic Network + Freemium</strong>
+              <div style="font-size:11px; color:var(--ink-muted); margin-top:2px;">Core tracking free forever • Premium €1.99–€3.99/mo</div>
+            </div>
+            <button type="button" class="chip-btn active" onclick="toggleTier()">
+              ${state.tier === 'premium' ? 'Premium ★' : 'Free Plan'}
+            </button>
+          </div>
+        </div>
+
+        ${state.qas.map(item => `
+          <div class="card">
+            <div class="badge-row">
+              <span style="font-size:10.5px; color:var(--ink-muted);">${item.stage}</span>
+              <span class="badge-green">Human Specialist</span>
+            </div>
+            <p style="font-size:12.5px; font-weight:700; margin:4px 0 8px 0;">"${item.question}"</p>
+            <div class="summary-note" style="margin:0; font-style:normal;">
+              <strong style="display:block; color:var(--burgundy); font-size:11px; margin-bottom:3px;">${item.doctor}</strong>
+              <span style="color:var(--ink);">${item.answer}</span>
+            </div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function renderActiveTab() {
+      if (state.activeTab === 'cycle') renderCycleView();
+      else if (state.activeTab === 'learn') renderLearnView();
+      else if (state.activeTab === 'community') renderCommunityView();
+      else if (state.activeTab === 'ask') renderAskView();
+    }
+
+    // Boot Application
+    renderActiveTab();
+    window._splashTimeout = setTimeout(closeSplash, 3500);
+  </script>
+</body>
+</html>
